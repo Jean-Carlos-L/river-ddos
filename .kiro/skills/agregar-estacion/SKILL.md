@@ -5,11 +5,11 @@ description: Agrega una estación hidrológica nueva o una fuente de datos nueva
 # Agregar una estación o una fuente en RiverDDoS
 
 ## Estación nueva del IDEAM
-1. Ejecuta `node scripts/probe-ideam.mjs` (script `probe-ideam`) y copia de la tabla `codigoestacion`, `codigosensor`, nombre, municipio, latitud y longitud. Los nombres de columnas del IDEAM solo viven en `packages/domain/src/sources/ideam.ts`.
+1. Ejecuta `npm run probe-ideam` (acepta `-- --municipio=Tuluá`, `-- --zona=Cauca`) y copia de la tabla `codigoestacion`, `codigosensor`, nombre, municipio, latitud y longitud. Los nombres de columnas del IDEAM solo viven en `packages/domain/src/sources/ideam.ts`.
 2. Confirma el orden del flujo: el Cauca corre hacia el norte, así que la estación con **menor latitud** va aguas arriba (`order` menor).
 3. Agrega la estación a `STATIONS` en `packages/domain/src/stations.ts` (fuente de verdad de IDs, coordenadas y municipios) con `stationId`, `sensorId`, `municipio`, `notifyMunicipios`, `latitude`, `longitude`, `order` y `thresholds`. Los municipios nuevos se escriben tal cual en `municipio`/`notifyMunicipios`; no hay otro archivo de municipios.
-4. Calcula los umbrales de referencia con `npx tsx scripts/compute-thresholds.mjs`. Lee el dataset `bdmn-sqnh` y escribe `docs/umbrales.json` y `docs/umbrales.md`. Copia a mano `vigilanciaCm`, `alertaCm` y `riseLimitCm` a `stations.ts`. **No son oficiales**: déjalo explícito en el comentario del umbral y marca como provisional si la cobertura es corta.
-5. Actualiza los fixtures de contingencia con `node scripts/capture-fixtures.mjs`. No escribe nada si alguna estación no devuelve filas.
+4. Calcula los umbrales de referencia con `npm run compute-thresholds` (usa `tsx`). Lee el dataset `bdmn-sqnh` y escribe `docs/umbrales.json` y `docs/umbrales.md`. Copia a mano `vigilanciaCm`, `alertaCm` y `riseLimitCm` a `stations.ts`. **No son oficiales**: déjalo explícito en el comentario del umbral y marca como provisional si la cobertura es corta.
+5. Actualiza los fixtures de contingencia con `npm run capture-fixtures`. No escribe nada si alguna estación no devuelve filas.
 6. Ejecuta `npm test` y `npm run typecheck`. `ingest`, `evaluate`, la API (`GET /stations`), el simulador y el panel leen `STATIONS`, así que recogen la estación sin más cambios.
 7. Si la estación no está sobre el río Cauca, no la agregues: el alcance del MVP es solo el río Cauca (no el río Tuluá).
 

@@ -8,7 +8,7 @@
       "matcher": "packages/domain/(src|test)/.*\\.ts$",
       "action": {
         "type": "command",
-        "command": "npm run test -w @river-ddos-v1/domain"
+        "command": "npm run test -w @river-ddos/domain"
       }
     }
   ]
