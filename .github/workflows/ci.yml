@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Cancela la ejecución anterior de la misma rama cuando llega una nueva.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Typecheck, pruebas, build del panel y synth
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      dynamodb-local:
+        image: amazon/dynamodb-local:latest
+        ports:
+          - 8000:8000
+
+    env:
+      DYNAMODB_ENDPOINT: http://localhost:8000
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Esperar a DynamoDB Local
+        run: |
+          for i in $(seq 1 30); do
+            # Cualquier respuesta HTTP (incluso 400) indica que el servicio está arriba.
+            if curl -s -o /dev/null "$DYNAMODB_ENDPOINT"; then
+              echo "DynamoDB Local listo"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "DynamoDB Local no respondió en 30 s" >&2
+          exit 1
+
+      - run: npm run typecheck
+
+      - name: Pruebas
+        run: npm test
+        env:
+          # Valores falsos solo para este paso: DynamoDB Local no valida
+          # credenciales, pero el SDK las exige. No hay credenciales reales de AWS.
+          AWS_ACCESS_KEY_ID: local
+          AWS_SECRET_ACCESS_KEY: local
+          AWS_REGION: us-east-1
+          AWS_DEFAULT_REGION: us-east-1
+
+      # synth exige apps/web/dist, por eso build:web va primero.
+      - run: npm run build:web
+
+      - run: npm run synth

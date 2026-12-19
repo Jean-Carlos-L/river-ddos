@@ -1,0 +1,65 @@
+name: Deploy
+on:
+  workflow_dispatch:
+# Solo lo necesario para OIDC y para clonar el repo. Ningún otro permiso.
+permissions:
+  id-token: write
+  contents: read
+# Un solo despliegue a la vez; el que está en curso nunca se cancela.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    name: Verificar, desplegar y probar
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # Exige la aprobación del entorno `production` antes de ejecutar el job.
+    environment: production
+    env:
+      STACK_NAME: RiverDdosStack
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Pruebas
+        run: npm test
+      - run: npm run build:web
+      # OIDC: sin claves de acceso almacenadas. El rol viene de una variable del repositorio.
+      - name: Autenticar en AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+      - name: Desplegar
+        run: npm run deploy
+      - name: Prueba de Humo
+        id: smoke
+        run: |
+          set -o pipefail
+          npm run smoke 2>&1 | tee smoke-output.txt
+      # always(): el resumen se escribe aunque la Prueba de Humo falle.
+      - name: Resumen del flujo
+        if: always()
+        env:
+          SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
+        run: |
+          {
+            echo "## Prueba de Humo"
+            echo
+            case "$SMOKE_OUTCOME" in
+              success) echo "Resultado: **correcta**" ;;
+              failure) echo "Resultado: **fallida**" ;;
+              *) echo "Resultado: **no se ejecutó** (estado: ${SMOKE_OUTCOME:-desconocido})" ;;
+            esac
+            echo
+            if [ -f smoke-output.txt ]; then
+              echo '```'
+              cat smoke-output.txt
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
