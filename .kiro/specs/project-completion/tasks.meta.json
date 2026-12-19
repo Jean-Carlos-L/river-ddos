@@ -1,0 +1,1134 @@
+{
+  "pbtResults": {
+    "9.2 Escribir la prueba de propiedades de `redact`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797718126569
+    },
+    "4.3 Escribir la prueba de propiedades de `toMarkerViews`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797718130253
+    },
+    "4.5 Escribir la prueba de propiedades de series y tabla": {
+      "status": "passed",
+      "lastRunTimestamp": 1797718349730
+    },
+    "4.7 Escribir la prueba de propiedades de la hora local": {
+      "status": "passed",
+      "lastRunTimestamp": 1797718352978
+    },
+    "4.11 Escribir la prueba de propiedades del reductor": {
+      "status": "passed",
+      "lastRunTimestamp": 1797718358534
+    },
+    "4.9 Escribir la prueba de propiedades de frescura": {
+      "status": "passed",
+      "lastRunTimestamp": 1797718358768
+    },
+    "9.4 Escribir la prueba de propiedades de la verificación de estaciones": {
+      "status": "passed",
+      "lastRunTimestamp": 1797718439510
+    }
+  },
+  "executionHistory": {
+    "1.1 Crear `packages/domain/src/history.ts` con `HISTORY_WINDOW_MS`, tipos y `buildReadingHistory(stationId, readings, now)`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456030
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717464663
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717597476
+      }
+    ],
+    "1.2 Escribir la prueba de propiedades de `buildReadingHistory` en `history.property.test.ts`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456063
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717721681
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717824696
+      }
+    ],
+    "1.3 Añadir en `services/src/common/repositories.ts` `buildSeriesKey`, `putReadings` (lotes de 25, reintento de `UnprocessedItems`, TTL de 7 días) y `queryReadings` (`Query` con `BETWEEN`, paginado)": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456093
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717466817
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717598560
+      }
+    ],
+    "1.4 Pruebas unitarias de `repositories.ts` con cliente simulado: la consulta usa `QueryCommand` y no `Scan`, claves distintas por fuente, orden de las claves": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456114
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717723261
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717825509
+      }
+    ],
+    "1.5 Ampliar `repositories.integration.test.ts` con `putReadings` y `queryReadings` contra DynamoDB Local: ventana, orden, idempotencia y separación `ideam`/`simulation`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456135
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717833578
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717989210
+      }
+    ],
+    "1.6 Hacer que `evaluate` llame a `putReadings` antes de evaluar y actualizar sus pruebas": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456154
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717996967
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718097901
+      }
+    ],
+    "2.1 Implementar `GET /stations/{stationId}/readings` en `services/src/api/handler.ts`: 404 en español sin consulta si la estación no existe, 200 con `buildReadingHistory`, 500 genérico ante error": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456183
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717725346
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717826616
+      }
+    ],
+    "2.2 Añadir `simulationEnabled` a la respuesta de `GET /stations` y rechazar `POST /simulate` con 404 cuando `SIMULATE_ENABLED` no sea `true`, registrando el rechazo sin datos personales": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456209
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717835934
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717990125
+      }
+    ],
+    "2.3 Pruebas del handler `api`: estación desconocida sin llamadas al repositorio, forma de la respuesta, interruptor apagado y encendido, log sin cuerpo ni identificadores": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456230
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718105850
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718190278
+      }
+    ],
+    "3. Checkpoint: dominio, repositorio y API": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456253
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718642761
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718703072
+      }
+    ],
+    "4.1 Completar `apps/web`: dependencias (React, Vite, Leaflet, react-leaflet, Recharts, Vitest, Testing Library), `vite.config.ts` con `VITE_API_URL`, `config.ts` que lee `/config.json` en producción, `lang=\"es-CO\"` en `index.html` y scripts `build` y `typecheck`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456269
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717469198
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717599612
+      }
+    ],
+    "4.2 Crear `model/markers.ts` con `toMarkerViews`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456293
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717726927
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717827098
+      }
+    ],
+    "4.3 Escribir la prueba de propiedades de `toMarkerViews`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456317
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718107926
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718189581
+      }
+    ],
+    "4.4 Crear `model/chartData.ts` con `toChartSeries` y `toTableRows`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456336
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717837847
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717990693
+      }
+    ],
+    "4.5 Escribir la prueba de propiedades de series y tabla": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456353
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718330426
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718404739
+      }
+    ],
+    "4.6 Crear `model/time.ts` con `formatColombiaTime`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456376
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717997734
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718098674
+      }
+    ],
+    "4.7 Escribir la prueba de propiedades de la hora local": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456399
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718331786
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718405606
+      }
+    ],
+    "4.8 Crear `model/freshness.ts` con `freshnessNotice` y `displayState`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456424
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717999941
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718099439
+      }
+    ],
+    "4.9 Escribir la prueba de propiedades de frescura": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456444
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718333415
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718406321
+      }
+    ],
+    "4.10 Crear `model/refresh.ts` con `refreshReducer`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456466
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718109777
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718186974
+      }
+    ],
+    "4.11 Escribir la prueba de propiedades del reductor": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456487
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718334738
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718407145
+      }
+    ],
+    "5.1 Implementar `useStations` (consulta cada 10 minutos, `AbortController`, cancelación al desmontar) y `useReadings(stationId)`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456510
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718337623
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718407722
+      }
+    ],
+    "5.2 Implementar `LoadingState`, `ErrorState` con \"Reintentar\" y regiones `aria-live`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456531
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718413342
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718522487
+      }
+    ],
+    "5.3 Implementar `StationMap` con marcadores enfocables, etiqueta de texto, ventana con nombre, municipio, nivel, estado y Frescura, y atribuciones del mapa base y del IDEAM": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456552
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718645132
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718704110
+      }
+    ],
+    "5.4 Implementar `StationList` y `FreshnessBadge` con hora de la última lectura, avisos de `stale` y `unavailable` y hora de la última consulta exitosa": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456570
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718647598
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718704936
+      }
+    ],
+    "5.5 Implementar `TrendChart` con líneas de umbral rotuladas, serie simulada etiquetada \"SIMULACIÓN\", mensaje \"Sin lecturas en las últimas 48 horas\" y `ReadingsTable`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456595
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718650824
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718705954
+      }
+    ],
+    "5.6 Integrar en `App.tsx`: avisos permanentes de retraso de 24 horas, de umbrales de referencia y de no reemplazo de avisos oficiales; atribución del IDEAM con CC BY-SA 4.0; ocultar controles de simulación cuando `simulationEnabled` sea `false`; separar dato real y simulado en todos los estados": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456618
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718801178
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718948014
+      }
+    ],
+    "5.7 Estilos en `styles.css`: diseño desde 360 px sin desplazamiento horizontal, foco visible y contraste mínimo 4.5:1": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456637
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718803740
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718948848
+      }
+    ],
+    "5.8 Pruebas de componentes con Testing Library: carga, error y reintento, popup, avisos, atribución, `aria-live`, `lang`, temporizador de 10 minutos con reloj falso, cancelación al desmontar, controles ocultos": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456664
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718955487
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797719030355
+      }
+    ],
+    "5.9 Prueba que escanea los textos de la interfaz y falla ante \"en vivo\" o \"tiempo real\" sin negación, y prueba de contraste de los tokens de color": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456687
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718958273
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797719031086
+      }
+    ],
+    "6. Checkpoint: panel": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456710
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797719035505
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797719062254
+      }
+    ],
+    "7.1 Crear en `river-ddos-stack.ts` el Bucket del Panel, la Distribución con OAC, redirección a HTTPS, objeto raíz, respuestas de error a `index.html` con 200 y la política de encabezados con HSTS, `nosniff`, `Referrer-Policy` y CSP": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456733
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717471584
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717600687
+      }
+    ],
+    "7.2 Añadir los `BucketDeployment` del build y de `config.json`, la invalidación de `/*`, las cabeceras de caché por tipo de archivo y el error con la instrucción `npm run build:web` si falta el build": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456752
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717729424
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717828038
+      }
+    ],
+    "7.3 Añadir CORS de la API para el origen de la Distribución y `http://localhost:5173`, la ruta `GET /stations/{stationId}/readings` con límite de tasa propio y las salidas `PanelUrl`, `PanelBucketName`, `DistributionId` y `ApiUrl`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456776
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717840563
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717991713
+      }
+    ],
+    "7.4 Añadir la variable `SIMULATE_ENABLED` a `api` desde el contexto `simulateEnabled` con valor por defecto `false`, y permiso de lectura de la serie para `api`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456795
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718002014
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718100222
+      }
+    ],
+    "7.5 Cambiar `npm run deploy` para construir el panel primero y corregir la descripción \"RíoVigía\" en `infra/bin/river-ddos.ts`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456817
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718113808
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718186378
+      }
+    ],
+    "7.6 Pruebas de plantilla (`Template.fromStack`) del bucket, la Distribución, los encabezados, el CORS, el throttling, las salidas, `SIMULATE_ENABLED` y la ausencia de políticas inline amplias": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456835
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718416554
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718523501
+      }
+    ],
+    "8.1 Crear el Tópico de Alertas Operativas con cifrado en reposo y la suscripción opcional por el contexto `alertEmail`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456853
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717608510
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717665245
+      }
+    ],
+    "8.2 Crear las alarmas de DLQ, errores de cada Lambda (2 de 2 períodos de 5 minutos), `NotificationFailed` y la acción sobre la alarma de antigüedad del outbox, todas con `NOT_BREACHING`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456876
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718121842
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718188766
+      }
+    ],
+    "8.3 Crear el tablero de CloudWatch con profundidad de colas, errores de Lambdas y `StateChanged`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456899
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718196595
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718324053
+      }
+    ],
+    "8.4 Pruebas de plantilla de tópico, suscripción con y sin `alertEmail`, alarmas, `treatMissingData`, tablero y descripciones sin identificadores de chat ni tokens": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456920
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718533809
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718638473
+      }
+    ],
+    "9.1 Crear `scripts/lib/outputs.mjs` y `scripts/lib/redact.mjs`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456943
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717473127
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717601202
+      }
+    ],
+    "9.2 Escribir la prueba de propiedades de `redact`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456967
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718111737
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718187740
+      }
+    ],
+    "9.3 Crear `scripts/smoke-test.mjs` con `runChecks`, tiempo de espera de 10 segundos, código de salida distinto de cero ante fallo y sin llamadas a `POST /simulate`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717456994
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717842962
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717992599
+      }
+    ],
+    "9.4 Escribir la prueba de propiedades de la verificación de estaciones": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457017
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718418712
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718524302
+      }
+    ],
+    "9.5 Pruebas de ejemplo de la Prueba de Humo con `fetch` simulado: panel, historial, webhook 401 o 403, ausencia de `POST /simulate`, salida distinta de cero y tiempo de espera": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457043
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718535854
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718637526
+      }
+    ],
+    "9.6 Crear `scripts/set-webhook.mjs`: lectura de SSM, `setWebhook`, `getWebhookInfo`, comparación de URL, sin argumentos de secretos y con error sin secretos": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457067
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718004630
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718100948
+      }
+    ],
+    "9.7 Pruebas del Script de Webhook con SSM y `fetch` simulados, incluida la idempotencia y el rechazo de Telegram": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457093
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718420521
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718525551
+      }
+    ],
+    "9.8 Crear `scripts/probe-ideam.mjs` y registrar en `package.json` los scripts `probe-ideam`, `capture-fixtures`, `smoke`, `set-webhook` y `compute-thresholds`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457118
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718199497
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718324813
+      }
+    ],
+    "10. Checkpoint: infraestructura y scripts": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457138
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797719036489
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797719062664
+      }
+    ],
+    "11.1 Ampliar `.github/workflows/ci.yml` con `build:web`, `synth`, `concurrency` con cancelación, `permissions: contents: read` y acciones fijadas": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457161
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718201328
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718325687
+      }
+    ],
+    "11.2 Crear `.github/workflows/deploy.yml` con `workflow_dispatch`, entorno `production`, OIDC, concurrencia sin cancelación, permisos mínimos, verificación, despliegue, Prueba de Humo y resumen": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457183
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718423113
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718526010
+      }
+    ],
+    "11.3 Escribir `docs/oidc-despliegue.md` con la política de confianza y los permisos mínimos del rol": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457202
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718652366
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718706738
+      }
+    ],
+    "11.4 Prueba estática de los YAML: permisos, concurrencia, OIDC, entorno y versiones fijadas": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457228
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718713442
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718793720
+      }
+    ],
+    "12.1 Corregir `.gitignore` para excluir solo `node_modules/`, `dist/`, `cdk.out/` y `.env*`, y confirmar con `git check-ignore` que `.kiro/` queda versionado": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457251
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717610326
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717666280
+      }
+    ],
+    "12.2 Renombrar `.kiro/skills/add-station.md` a la skill `agregar-estacion`, usar \"RiverDDoS\" y alinear sus pasos con los scripts y archivos existentes": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457271
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717611678
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717666901
+      }
+    ],
+    "12.3 Eliminar referencias a \"RíoVigía\" y `riovigia` fuera de `docs/despliegue-renombrado.md`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457294
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717675962
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717717131
+      }
+    ],
+    "12.4 Escribir `README.md` con el posicionamiento canónico, la atribución del IDEAM y todos los comandos de `package.json`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457317
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718715344
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718794453
+      }
+    ],
+    "12.5 Escribir `docs/operacion.md` con puesta en marcha, interruptor de simulación, atención de alarmas y reenvío de DLQ, reversión, rotación de secretos, costos, apagado del scheduler y limitaciones del producto": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457336
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718718264
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718793025
+      }
+    ],
+    "12.6 Prueba del repositorio: sin secretos ni identificadores de chat, sin nombre anterior, comandos de `package.json` presentes en el README, encabezados de `operacion.md`": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457361
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718806340
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718949671
+      }
+    ],
+    "13. Checkpoint final": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797717457384
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797719065780
+      },
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797719087759
+      }
+    ],
+    "1. Dominio y persistencia del historial": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718097932
+      }
+    ],
+    "2. API: historial e interruptor de simulación": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718190305
+      }
+    ],
+    "4. Esqueleto del panel y modelo puro": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718407174
+      }
+    ],
+    "7. Infraestructura del panel y de la API": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718523533
+      }
+    ],
+    "9. Scripts operativos": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718637562
+      }
+    ],
+    "8. Observabilidad operativa": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718638499
+      }
+    ],
+    "11. Flujos de GitHub Actions": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718793762
+      }
+    ],
+    "12. Coherencia del repositorio y documentación": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797718949697
+      }
+    ],
+    "5. Componentes y hooks del panel": [
+      {
+        "executionId": "2f6aa4be-a085-47c9-97f9-2745373bbbc8",
+        "chatSessionId": "sess_174658cf-8531-4df8-9240-83bc225b8433",
+        "timestamp": 1797719031113
+      }
+    ]
+  }
+}
