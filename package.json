@@ -1,0 +1,35 @@
+{
+  "name": "river-ddos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monitoreo de tendencia del río Cauca con datos abiertos oficiales.",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/domain",
+    "services",
+    "apps/web",
+    "infra"
+  ],
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build:web": "npm run build --workspace apps/web",
+    "synth": "npm run synth --workspace infra",
+    "deploy": "npm run build:web && npm run deploy --workspace infra",
+    "probe-ideam": "node scripts/probe-ideam.mjs",
+    "capture-fixtures": "node scripts/capture-fixtures.mjs",
+    "compute-thresholds": "tsx scripts/compute-thresholds.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "set-webhook": "node scripts/set-webhook.mjs"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-cloudformation": "^3.1194.0",
+    "@types/node": "^24.0.0",
+    "fast-check": "^4.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
+  }
+}
