@@ -10,11 +10,11 @@ inclusion: always
 |---|---|
 | Lenguaje / runtime | TypeScript, Node.js 24 |
 | Cómputo | AWS Lambda ×5: `ingest`, `evaluate`, `notify`, `telegram-bot`, `api` |
-| Mensajería | EventBridge Scheduler, bus propio `riovigia`, SQS + DLQ, SNS |
+| Mensajería | EventBridge Scheduler, bus propio `river-ddos`, SQS + DLQ, SNS |
 | Persistencia | DynamoDB |
 | API | API Gateway HTTP, Lambda Function URL (webhook Telegram) |
 | Frontend | React + Vite + Leaflet + Recharts, servido desde S3 + CloudFront |
-| IaC | AWS CDK — un solo stack en `infra/lib/riovigia-stack.ts` |
+| IaC | AWS CDK — un solo stack en `infra/lib/river-ddos-stack.ts` |
 | CI/CD | GitHub Actions |
 | Observabilidad | AWS Lambda Powertools (Logger, Metrics) + X-Ray |
 
@@ -35,7 +35,7 @@ inclusion: always
 
 ## Seguridad
 
-- **Cero secretos en el repo.** El token del bot y el secreto del webhook viven en SSM Parameter Store (`SecureString`) bajo `/riovigia/…`.
+- **Cero secretos en el repo.** El token del bot y el secreto del webhook viven en SSM Parameter Store (`SecureString`) bajo `/river-ddos/…`.
 - **IAM de mínimo privilegio.** Permisos otorgados con `grantRead*` / `grantWrite*`; nunca con políticas inline amplias.
 - **`/simulate` tiene límite de tasa** en API Gateway, porque el endpoint dispara alertas reales a suscriptores de Telegram.
 

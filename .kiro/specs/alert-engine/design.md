@@ -122,8 +122,10 @@ function applyTrendRule(
   now: number
 ): AlertState | null
 // Devuelve null si la serie cubre < 2 horas (Req 4.5)
-// Rise = max(levelCm en [now-24h, now]) - min(levelCm en [now-24h, now])
-// Si rise > riseLimitCm → 'vigilancia' como mínimo (Req 4.2)
+// Rise = nivel más reciente - nivel más antiguo en [now-24h, now] (Req 4.2)
+//   (no es máximo - mínimo: una bajada posterior a un pico no cuenta como subida)
+// Si rise > riseLimitCm (estricto) → 'vigilancia'; si no → 'normal'.
+//   La regla de tendencia nunca devuelve 'alerta'.
 ```
 
 #### `rules/combineStates.ts`
@@ -160,7 +162,9 @@ function computeFreshness(lastTimestamp: number, now: number): DataFreshness
 
 ```typescript
 function formatAlertMessage(params: {
-  municipio: string;
+  municipio: string;          // municipio del suscriptor
+  estacion: string;           // nombre de la estación (catálogo)
+  municipioEstacion: string;  // municipio donde está la estación
   estadoNuevo: AlertState;
   nivelCm: number;
   source: DataSource;
@@ -461,7 +465,7 @@ fc.property(
 
 ### Property 5: La regla de tendencia nunca devuelve 'normal' cuando la subida supera el límite
 
-**Propiedad:** Si `rise > riseLimitCm` y la serie cubre ≥ 2 horas, el resultado de `applyTrendRule` es `'vigilancia'` o `'alerta'`, nunca `'normal'`.
+**Propiedad:** Si `rise > riseLimitCm` (nivel más reciente menos nivel más antiguo de la ventana de 24 h) y la serie cubre ≥ 2 horas, el resultado de `applyTrendRule` es `'vigilancia'`, nunca `'normal'`.
 
 ```typescript
 fc.property(
@@ -552,7 +556,10 @@ fc.property(
   fc.integer({ min: 0, max: 2000 }),
   fc.constantFrom<DataSource>('ideam', 'simulation'),
   (municipio, estado, nivelCm, source) => {
-    const msg = formatAlertMessage({ municipio, estadoNuevo: estado, nivelCm, source });
+    const msg = formatAlertMessage({
+      municipio, estacion: 'Río Frío', municipioEstacion: 'Riofrío',
+      estadoNuevo: estado, nivelCm, source,
+    });
     expect(msg).toContain(municipio);
     expect(msg.toLowerCase()).toContain(estado);
     expect(msg).toContain(String(nivelCm));
