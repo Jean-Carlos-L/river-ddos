@@ -1,0 +1,64 @@
+{
+  "computedAt": "2026-12-19T21:05:10.436Z",
+  "dataset": "bdmn-sqnh",
+  "params": {
+    "P_VIGILANCIA": 90,
+    "P_ALERTA": 97,
+    "P_RISE": 95,
+    "MAX_PLAUSIBLE_CM": 2000,
+    "MAX_GAP_DAYS": 30,
+    "MIN_DAYS": 365,
+    "MIN_READINGS": 1000
+  },
+  "stations": [
+    {
+      "stationId": "2611700158",
+      "name": "Río Frío",
+      "provisional": false,
+      "note": [
+        "Cobertura de 179.1 días (< 365): no incluye un ciclo anual completo; revisar al acumular más datos.",
+        "14390 lecturas > 2000 cm descartadas (unidad inconsistente).",
+        "3603 lecturas de tramos anteriores excluidas (huecos > 30 días)."
+      ],
+      "rawRows": 22810,
+      "validReadings": 21592,
+      "plausibleReadings": 7202,
+      "usedReadings": 3599,
+      "periodStart": "2026-06-22T21:00:00.000Z",
+      "periodEnd": "2026-12-18T23:00:00.000Z",
+      "coverageDays": 179.1,
+      "levelMinCm": 156,
+      "levelMaxCm": 250,
+      "riseSamples": 3585,
+      "thresholds": {
+        "vigilanciaCm": 209,
+        "alertaCm": 220,
+        "riseLimitCm": 10
+      }
+    },
+    {
+      "stationId": "2636700098",
+      "name": "Hacienda La Graciosa",
+      "provisional": false,
+      "note": [
+        "5002 lecturas > 2000 cm descartadas (unidad inconsistente).",
+        "3718 lecturas de tramos anteriores excluidas (huecos > 30 días)."
+      ],
+      "rawRows": 21318,
+      "validReadings": 20098,
+      "plausibleReadings": 15096,
+      "usedReadings": 11378,
+      "periodStart": "2025-07-20T13:00:00.000Z",
+      "periodEnd": "2026-12-18T23:00:00.000Z",
+      "coverageDays": 516.4,
+      "levelMinCm": 33,
+      "levelMaxCm": 128,
+      "riseSamples": 11348,
+      "thresholds": {
+        "vigilanciaCm": 49,
+        "alertaCm": 54,
+        "riseLimitCm": 6
+      }
+    }
+  ]
+}
