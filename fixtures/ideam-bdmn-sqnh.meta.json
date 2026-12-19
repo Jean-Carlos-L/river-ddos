@@ -1,0 +1,20 @@
+{
+  "capturedAt": "2026-12-19T21:00:53.624Z",
+  "source": "IDEAM, dataset bdmn-sqnh en datos.gov.co",
+  "license": "CC BY-SA 4.0",
+  "note": "Datos crudos, no validados. Columnas originales del IDEAM, sin transformar.",
+  "script": "scripts/capture-fixtures.mjs",
+  "limitPerStation": 500,
+  "stations": {
+    "2611700158": {
+      "rows": 500,
+      "firstObservation": "2026-11-28T01:00:00.000",
+      "lastObservation": "2026-12-18T23:00:00.000"
+    },
+    "2636700098": {
+      "rows": 500,
+      "firstObservation": "2026-11-28T00:00:00.000",
+      "lastObservation": "2026-12-18T23:00:00.000"
+    }
+  }
+}
