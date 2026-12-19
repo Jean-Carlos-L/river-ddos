@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Rule testing upon saving",
+      "trigger": "PostFileSave",
+      "description": "Cuando el agente cambia el dominio (reglas, simulador, mensajes) o sus pruebas, ejecuta los tests del paquete. Comando de shell: determinista y no gasta créditos.",
+      "matcher": "packages/domain/(src|test)/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npm run test -w @river-ddos-v1/domain"
+      }
+    }
+  ]
+}
