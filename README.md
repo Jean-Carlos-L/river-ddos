@@ -55,6 +55,21 @@ npm run typecheck --workspace services
 - [Configuración de Telegram](docs/telegram-setup.md)
 - [Umbrales de referencia](docs/umbrales.md)
 - [Estación Río Frío](docs/estacion-rio-frio.md)
+- [Operación](docs/operacion.md)
+- [Despliegue con OIDC](docs/oidc-despliegue.md)
+- [Renombrado del despliegue](docs/despliegue-renombrado.md)
+
+## Cómo se usó Kiro
+El proyecto se construyó con Kiro (IDE) siguiendo desarrollo guiado por especificaciones. Todo el material vive en `.kiro/` y se versiona en el repo.
+- **Specs** (`.kiro/specs/`): cada una con `requirements.md`, `design.md` y `tasks.md`, que Kiro ejecutó tarea por tarea.
+  - `alert-engine`: motor de reglas de nivel y tendencia, y mensajes de alerta.
+  - `alert-engine-gaps`: huecos detectados tras la primera versión del motor.
+  - `simulator`: simulador de crecidas, siempre etiquetado como `source: 'simulation'`.
+  - `project-completion`: cierre del MVP (servicios, infraestructura y panel).
+- **Steering** (`.kiro/steering/`): `product.md`, `structure.md` y `tech.md` fijan las restricciones del producto, la estructura y el stack. `domain-rules.md` se carga solo al editar `packages/domain/**/*.ts` e impone pureza funcional y umbrales estrictos.
+- **Hook** (`.kiro/hooks/`): al guardar archivos de `packages/domain/`, ejecuta `npm run test -w @river-ddos/domain`. Es un comando de shell, así que es determinista y no consume créditos.
+- **Skill** (`.kiro/skills/agregar-estacion`): guía el proceso para agregar una estación o una fuente de datos nueva.
+- **MCP** (`.kiro/settings/mcp.json`): servidor `aws-documentation` para consultar la documentación de AWS al escribir el stack CDK.
 
 ## Atribución
 
